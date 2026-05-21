@@ -1,0 +1,26 @@
+fichier reponses aux questions posées :
+---------------------------------------------------------------------------
+
+1- Il faut 17 bits pour stocker une ligne d'une image de largeur 17 pixels.
+   Il faut donc 3 octets (3*8= 24 bits) pour stocker cette meme ligne.
+   Le dernier octet de chaque ligne de cette image contiendra toujours 1 MSB (utilisé) et 7 bits set à 0 (inutilisés).
+   La zone de pixels complète contient 15 octets : (3 par ligne[width] * 5 lignes[hauteur] )
+
+2- Pixel [row=2; col=13]
+   xxxx.xxxx xxxx.Yxxx x000.0000
+   octet 2; 
+   mask : 0x000800;
+
+3- sizeof(img->data) renvoie
+
+4- car fwrite favorise l'ecriture en binaire et non texte. donc on peut se retrouver avec des mauvais chars i.e : \10
+   car si l'ecriture echoue c'est toute l'image qui est corrompue car {sizeof(BinaryImage), 1} verifie qu'on ecrit 1 unique element de cette taile, au lieu de vérifier le nombre de lignes et le nombre de colonnes comme un checksum par ligne.
+
+5- Il faut toujours prévoir un chemin d'erreur pour free les ressources, sinon on peut perdre le pointeur sur lequel on a des ressources et ne jamais pouvoir free. On peut aussi faire des erreurs lors de la manipulation de ce dernier.
+
+6- La structure peut etre passée par copie: 
+Avantage : manipuler une copie et toujours etre capable de restaurer l'image initiale.
+Inconvenient : Espace memoire, copie.
+
+  
+   
